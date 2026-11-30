@@ -52,3 +52,126 @@ nav.solid{background:rgba(5,7,12,.88);backdrop-filter:blur(12px);border-bottom:1
 .cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 .scroll-hint{position:absolute;bottom:1.5rem;left:50%;translate:-50% 0;color:var(--gold);font-size:1.4rem;animation:float 2.4s infinite;z-index:2}
 @keyframes float{50%{transform:translateY(8px)}}
+</style>
+<nav id="nav"><div class="wrap nav-in">
+<a href="#inicio" class="logo">⚡ ENCICLOPÉDIA DE HOGWARTS</a>
+<button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+<div class="links" id="links">
+<a href="#inicio">Início</a>
+<a href="#destaques">Destaques</a>
+<a href="#casas">As Casas</a>
+<a href="#mapa">Mapa do Maroto</a>
+<a href="#criador">Criador</a>
+<a href="https://github.com/guilherwe-lab" target="_blank" rel="noopener">GitHub</a>
+<a class="btn btn-gold" href="#destaques" style="padding:.6rem 1.2rem">Explorar Wiki</a>
+</div></div></nav>
+
+<header class="hero" id="inicio">
+<canvas id="stars"></canvas>
+<div class="wrap">
+<p class="eyebrow">Wiki do Mundo Bruxo</p>
+<h1>Bem-vindo aos<br>Arquivos de Hogwarts</h1>
+<p class="sub">Percorra a história do castelo, conheça as quatro casas, consulte o Mapa do Maroto e mergulhe em feitiços e criaturas mágicas.</p>
+<div class="cta"><a class="btn btn-gold" href="#casas">Explorar as Casas</a><a class="btn btn-line" href="#mapa">Abrir Mapa do Maroto</a></div>
+</div>
+<span class="scroll-hint">⌄</span>
+</header>
+
+<section id="destaques"><div class="wrap">
+<p class="eyebrow" style="text-align:center">Arquivos da Wiki</p>
+<h2 class="sec-title">Verbetes em Destaque</h2>
+<div class="divider">✦</div>
+<div class="grid" id="cards"></div>
+</div></section>
+
+<section class="houses" id="casas"><div class="wrap">
+<p class="eyebrow" style="text-align:center">Seleção do Chapéu Seletor</p>
+<h2 class="sec-title">As Quatro Casas de Hogwarts</h2>
+<div class="divider">✦</div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="panels"></div>
+</div></section>
+
+<section class="marauder-sec" id="mapa"><div class="wrap">
+<p class="eyebrow" style="text-align:center">Artefato Mágico</p>
+<h2 class="sec-title">O Mapa do Maroto</h2>
+<div class="divider">✦</div>
+
+<div class="parchment-shell rv">
+  <div class="parchment-top">
+    <div>
+      <h3>Os Srs. Aluado, Rabicho, Almofadinhas e Pontas</h3>
+      <p>Apresentam com orgulho um auxílio aos arquitetos de travessuras mágicas.</p>
+    </div>
+    <div class="spell-controls">
+      <button class="btn-spell" id="btn-reveal">✦ Juro solenemente não fazer nada de bom</button>
+      <button class="btn-spell secondary" id="btn-hide" hidden>Malfeito feito</button>
+    </div>
+  </div>
+
+  <div class="map-stage">
+    <div class="map-locked" id="map-locked">
+      <blockquote>“O Sr. Aluado apresenta seus cumprimentos ao Professor Snape e pede que ele não meta seu nariz anormalmente grande no que não é de sua conta.”</blockquote>
+      <p>O pergaminho parece em branco. Pronuncie o encantamento acima para revelar todas as passagens secretas e passos em tempo real dentro de Hogwarts.</p>
+    </div>
+
+    <div class="map-board" id="map-board" aria-label="Planta interativa de Hogwarts">
+      <div class="room" style="top:8%;left:6%;width:27%;height:26%" data-info="Salão Principal: mesas das quatro casas e teto enfeitiçado refletindo o céu.">
+        Salão Principal<small>Térreo · Ala Central</small>
+      </div>
+      <div class="room" style="top:8%;left:38%;width:26%;height:24%" data-info="Escadarias Móveis: 142 lances que mudam de direção às sextas-feiras.">
+        Escadarias Móveis<small>Acesso às Torres</small>
+      </div>
+      <div class="room" style="top:8%;right:6%;width:25%;height:28%" data-info="Torre da Grifinória: protegida pelo retrato da Mulher Gorda no 7º andar.">
+        Torre da Grifinória<small>7º Andar · Leste</small>
+      </div>
+      <div class="room" style="top:42%;left:8%;width:29%;height:25%" data-info="Biblioteca & Seção Reservada: vigiada de perto por Madame Pince.">
+        Biblioteca<small>3º Andar · Ala Oeste</small>
+      </div>
+      <div class="room" style="top:40%;left:43%;width:24%;height:24%" data-info="Sala Precisa: aparece apenas quando alguém realmente precisa dela.">
+        Sala Precisa<small>7º Andar · Oculta</small>
+      </div>
+      <div class="room" style="top:42%;right:6%;width:23%;height:25%" data-info="Torre de Astronomia: ponto mais alto do castelo para observação celeste.">
+        Torre de Astronomia<small>Ponto Mais Alto</small>
+      </div>
+      <div class="room" style="bottom:8%;left:6%;width:32%;height:22%" data-info="Masmorras de Poções & Salão da Sonserina: sob as águas do Lago Negro.">
+        Masmorras<small>Subsolo · Lago Negro</small>
+      </div>
+      <div class="room" style="bottom:8%;left:43%;width:25%;height:22%" data-info="Passagem da Bruxa Caolha: túnel secreto direto para o porão da Dedosdemel em Hogsmeade.">
+        Passagem Secreta<small>Rumo a Hogsmeade</small>
+      </div>
+      <div class="room" style="bottom:8%;right:6%;width:23%;height:22%" data-info="Cozinhas & Entrada da Lufa-Lufa: bata no ritmo de Helga Hufflepuff no barril certo.">
+        Cozinhas / Lufa-Lufa<small>Subsolo · Corredor</small>
+      </div>
+      <div id="walkers-layer"></div>
+    </div>
+  </div>
+
+  <div class="map-legend">
+    <span id="room-status">Status: Pergaminho selado.</span>
+    <span>Dica: clique em qualquer sala do mapa para inspecionar segredos.</span>
+  </div>
+</div>
+</div></section>
+
+<section id="criador" style="padding:3rem 0"><div class="wrap">
+<p class="eyebrow" style="text-align:center">Créditos</p>
+<h2 class="sec-title" style="font-size:1.3rem">Criador da Wiki</h2>
+<div class="divider">✦</div>
+<div class="facts rv">
+<div class="fact"><small>Criado por</small><b>Guilherme Joaquim</b></div>
+<div class="fact"><small>Curso / Período</small><b>ADS · 2º Período</b></div>
+<div class="fact"><small>Instituição</small><b>UNIPÊ</b></div>
+<div class="fact"><small>GitHub</small><b><a href="https://github.com/guilherwe-lab" target="_blank" rel="noopener" style="color:var(--gold2)">github.com/guilherwe-lab</a></b></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="logo">⚡ ENCICLOPÉDIA DE HOGWARTS</div>
+<div class="fl"><a href="#inicio">Início</a><a href="#destaques">Destaques</a><a href="#casas">As Casas</a><a href="#mapa">Mapa do Maroto</a><a href="#criador">Criador</a><a href="https://github.com/guilherwe-lab" target="_blank" rel="noopener">GitHub</a></div>
+<small>© 2026 · Wiki de fã desenvolvida por Guilherme Joaquim (ADS, UNIPÊ), sem fins comerciais. Harry Potter e o Wizarding World pertencem a J.K. Rowling e à Warner Bros.</small>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
+<button class="x" id="mx" aria-label="Fechar">×</button>
+<p class="eyebrow" id="mc"></p><h3 id="mt"></h3><p id="mb"></p>
+</div></div>
