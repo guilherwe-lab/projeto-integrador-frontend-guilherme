@@ -1,5 +1,5 @@
 # Portal-Potter
-Primeiro site em html, css / desenvolvimento em front end
+Primeiro site em html, jv-script e css / desenvolvimento em front end
 https://guilherwe-lab.github.io/Portal-Potter
 # Enciclopédia de Hogwarts · Projeto Integrador Front-end
 
@@ -10,9 +10,6 @@ Projeto Integrador da disciplina de **Desenvolvimento Front-end para Web**, cons
 - **CSS3** puro (`css/reset.css` e `css/style.css` com variáveis `:root`, Flexbox, Grid, `rem` e estados de link)
 - **JavaScript (ES6+)** puro em `js/script.js` (`map`, `filter`, `reduce`, `Number()`, delegação de eventos e `aria-live="polite"`)
 
-## Capturas de tela
-- Desktop: `assets/images/print-desktop.png`
-- Celular: `assets/images/print-mobile.png`
 
 ## Estrutura de pastas
 ```text
@@ -21,8 +18,6 @@ projeto-integrador-frontend-guilherme/
 ├── README.md
 ├── css/
 │   ├── reset.css
-│   └── style.css
+│   
 ├── js/
-│   └── script.js
-└── assets/
-    └── images/
+  └── script.js
